@@ -1,6 +1,6 @@
 # MTG Deck Tools Agent Bench
 
-[![CI](https://github.com/grpace/mtgdecktools-agent-bench/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/grpace/mtgdecktools-agent-bench/actions/workflows/ci.yml)
+> **Archived (2026-12-17).** Agent Bench is retired: the benchmark no longer runs, its sites redirect to [MTG Deck Tools](https://www.mtgdecktools.com), and this repository is read-only. The code, prompts and data formats stay here for reference under their licenses.
 
 **An open benchmark for AI agents playing Magic: The Gathering Limited, and an open lab for learning about the formats they play.**
 
