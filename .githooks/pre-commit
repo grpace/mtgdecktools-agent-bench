@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Refuses a commit that adds one of our private names (SSH hosts, test domains, home paths) to this public repository.
+# The names are not listed here: they are read from the private ops notes cloned beside the main working tree
+# (<this repo>-ops/private-names.txt, one extended regular expression per line, # for comments). Without that checkout
+# (a contributor's clone, CI) there is nothing to check and the commit goes through.
+# On purpose: ALLOW_PRIVATE_NAMES=1 git commit ...   Another list: MTGDT_PRIVATE_NAMES=<file>.
+set -euo pipefail
+[ "${ALLOW_PRIVATE_NAMES:-}" = 1 ] && exit 0
+main_tree="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"
+list="${MTGDT_PRIVATE_NAMES:-$main_tree-ops/private-names.txt}"
+[ -f "$list" ] || exit 0
+patterns="$(grep -v -E '^[[:space:]]*(#|$)' "$list" || true)"
+[ -n "$patterns" ] || exit 0
+
+found=""
+while IFS= read -r -d '' file; do
+  hits="$(git diff --cached -U0 --no-color -- "$file" | grep -E '^\+' | grep -v -E '^\+\+\+ ' | grep -i -E -f <(printf '%s\n' "$patterns") || true)"
+  [ -n "$hits" ] || continue
+  found=1
+  printf '%s\n' "$hits" | sed "s|^+|  $file: |" >&2
+done < <(git diff --cached --name-only --diff-filter=AM -z)
+
+if [ -n "$found" ]; then
+  echo "pre-commit: the lines above add a private name to this public repository ($list)." >&2
+  echo "  Scripts take hosts and domains from the environment (SSH_HOST, the instance's domains); the names belong in" >&2
+  echo "  the private ops notes. To commit it on purpose: ALLOW_PRIVATE_NAMES=1 git commit ..." >&2
+  exit 1
+fi
