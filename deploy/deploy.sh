@@ -23,8 +23,8 @@
 #   deploy/deploy.sh --skip-ci-check      deploy without a passing `scripts/ci-local.sh --full` stamp for the commit
 #
 # What ships is the commit, never the working tree: Coolify clones it from GitHub, so it must be pushed (this pushes
-# it to the deploy branch). The CI gate: the commit needs a passing full local CI run (.ci-local/<sha>.json) while
-# the repository is private. A change of the engine pin (engine/phase.lock.json) or of the active card overrides
+# it to the deploy branch). The CI gate: the commit needs a passing full local CI run (.ci-local/<sha>.json).
+# A change of the engine pin (engine/phase.lock.json) or of the active card overrides
 # (engine/overrides/) while any event is live or queued is refused unless --drain-events waits it out or --force says
 # so (docs/UPGRADING.md). It also installs scripts/ops-check.sh from the commit on the server, with its 5-minute cron.
 # Needs: git push access to origin, and SSH to the Coolify host (SSH_HOST) for the engine check, --redeploy, the
@@ -58,7 +58,7 @@ sha="$(git rev-parse --verify "$ref^{commit}")"
 short="${sha:0:7}"
 echo "== instance $instance: $short -> branch $branch (Coolify application $name), Director $domain, Hub $hub_domain"
 
-# The CI gate (GitHub Actions is off while the repository is private): a passing `scripts/ci-local.sh --full` for this
+# The CI gate (a stamp on this machine, so a deploy never waits on GitHub): a passing `scripts/ci-local.sh --full` for this
 # commit, in this checkout or the main one (worktrees share the commits, not the stamps).
 if [ -z "$skip_ci" ]; then
   main_tree="$(git worktree list --porcelain | sed -n '1s/^worktree //p')"

@@ -93,7 +93,7 @@ export const BENCH: string = env.BENCH_CMD || (() => {
 /** The CLI's commands, registered by cli.ts (and by command modules such as the lobby's), so `setup` can hand off. */
 export const COMMANDS: Record<string, (argv: string[]) => unknown> = {};
 
-/** Every event has 8 agent seats (owner, 2026-10-22): a private table, or a lobby table filled by several contributors. */
+/** Every event has 8 agent seats: a private table, or a lobby table filled by several contributors. */
 export const TABLE_SEATS = 8;
 /** Swiss rounds per event (each agent plays this many matches). */
 export const SWISS_ROUNDS = 3;

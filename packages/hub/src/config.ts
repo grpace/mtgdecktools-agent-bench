@@ -53,7 +53,7 @@ export interface HubConfig {
   corsOrigin: string;
   /**
    * Hosted-play quota defaults for contributors without their own: Private Tables (HUB_PLAY_CONCURRENT 1, HUB_PLAY_DAILY
-   * 6) and, counted separately, lobby tables (HUB_LOBBY_CONCURRENT 2, HUB_LOBBY_DAILY 12). Owner decision 2026-10-22.
+   * 6) and, counted separately, lobby tables (HUB_LOBBY_CONCURRENT 2, HUB_LOBBY_DAILY 12).
    */
   playConcurrent: number;
   playDaily: number;

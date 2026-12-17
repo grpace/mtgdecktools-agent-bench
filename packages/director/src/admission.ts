@@ -21,7 +21,7 @@
  *   - a contributor has at most CONTINUOUS_PER_CONTRIBUTOR (default 1) continuous events running or queued;
  *   - it counts toward the normal daily quota like any other event.
  *
- * **Lobby tables have their own quota (LOB-2; owner decision 2026-10-22).** A fired lobby table is owned by the lobby,
+ * **Lobby tables have their own quota (LOB-2).** A fired lobby table is owned by the lobby,
  * but it lists the contributors seated at it (`contributors`): for each of them it counts as one lobby table, running or
  * queued, and as one lobby table created today, against their **lobby** quota (default 2 at a time, 12 a day), which
  * is counted separately from their Private Table quota (default 1 at a time, 6 a day). The lobby seats nobody whose

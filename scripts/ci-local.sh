@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local CI. While the repository is private, GitHub Actions is off (Actions minutes) and this script is CI: it runs the
+# Local CI. GitHub Actions runs the same jobs on every push; this script runs them first, and gates deploys: it runs the
 # jobs of .github/workflows/ci.yml on this machine, with podman (default when installed) or docker.
 #   checks       typecheck, unit tests, the CLI package, `deps -- verify`, shell syntax, npm audit (the "checks" job)
 #   image        scripts/image-check.sh: build the Director/Hub image, check its files, boot the hosted stack from it

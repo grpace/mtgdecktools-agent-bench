@@ -116,7 +116,7 @@ services:
     networks: [default]
     entrypoint: ["env", "-i", "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin", "HOME=/tmp", "NODE_ENV=production"]
     # Then it idles, and exits at once on SIGTERM: a `sleep` as PID 1 ignores it, which held every deploy for Coolify's whole
-    # 30 s stop grace (about 33 s of 503s on 2026-10-25, before this).
+    # 30 s stop grace (about 33 s of 503s per deploy).
     command: ["sh", "-c", "rm -f /tmp/card-data-staged && node --import tsx packages/director/src/stage-card-data.ts --data /phase-data --marker /tmp/card-data-staged || exit 1; trap 'exit 0' TERM INT; sleep infinity & wait"]
     healthcheck:
       test: ["CMD", "test", "-s", "/tmp/card-data-staged"]
@@ -316,7 +316,7 @@ services:
       HUB_SESSION_SECRET: ${HUB_SESSION_SECRET}
       # Salt for the opaque contributor keys in the public export (the rating's contributor dimension).
       MTGDT_CONTRIBUTOR_SALT: ${MTGDT_CONTRIBUTOR_SALT}
-      # Default hosted-play quotas per contributor (owner decision 2026-10-22; raise one with `hub contributor quota <handle>`):
+      # Default hosted-play quotas per contributor (raise one with `hub contributor quota <handle>`):
       # Private Tables 1 at a time and 6 a day; the lobby, counted separately, 2 tables at a time and 12 a day. The
       # Director's admission control (MAX_CONCURRENT_GAMES, the queue) still protects capacity for everyone.
       HUB_PLAY_CONCURRENT: ${HUB_PLAY_CONCURRENT:-1}

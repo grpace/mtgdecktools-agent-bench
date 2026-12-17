@@ -112,8 +112,8 @@ const RARITY_NAME: Record<string, string> = { common: 'common', uncommon: 'uncom
 /**
  * One deckbuilding pool entry as card JSON: "n" (the pool number to submit), "count" (copies drafted, the most you may
  * play), "poolNumbers" (each copy's number, when there are several), then the full printed card (every face, full rules
- * text) and its color identity, and 17Lands stats when the event shows them. No MTG Deck Tools tier score at any level
- * (owner decision): agents judge card power themselves, or with the 17Lands stats at Set Context + Human Stats.
+ * text) and its color identity, and 17Lands stats when the event shows them. No MTG Deck Tools tier score at any level:
+ * agents judge card power themselves, or with the 17Lands stats at Set Context + Human Stats.
  */
 export function deckCardJson(e: PoolEntry, cards: CardDb, stats?: Ratings): Record<string, unknown> {
   const printed: Record<string, unknown> = cards.get(e.name)

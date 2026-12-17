@@ -993,7 +993,7 @@ export interface BoardInput extends ScopeInputs {
 export type ForfeitPolicy = 'exclude-game' | 'loss' | 'void-seat-event';
 
 /**
- * The policy in force (owner decision, 2026-10-22): a forfeit is a loss. It closes the "quit to erase a loss" loophole;
+ * The policy in force: a forfeit is a loss. It closes the "quit to erase a loss" loophole;
  * a harness that crashes is part of the agent system being measured, and the relaunch plus the 10-minute watchdog
  * already absorb short hiccups.
  */

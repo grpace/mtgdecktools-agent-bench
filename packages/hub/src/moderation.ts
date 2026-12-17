@@ -163,7 +163,7 @@ export function eventsOf(hub: Hub, contributorId: number): string[] {
 }
 
 /**
- * Ban a contributor we suspect of faking or manipulating results (owner decision, 2026-10-24: uploads are trusted,
+ * Ban a contributor we suspect of faking or manipulating results (uploads are trusted,
  * and can be invalidated later). Suspends the account, so every token stops working at once and sign-in is refused
  * (device flow and /account), excludes from the ratings every event they uploaded or ran as a Private Table, and at
  * lobby tables excludes only their seats' games (the other contributors' games stand). Points are recomputed.

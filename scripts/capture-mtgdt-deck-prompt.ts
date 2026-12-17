@@ -8,7 +8,7 @@
 // (the mapping is in packages/director/src/deck-parity.test.ts): 40 cards, all five colors open (the bench lets the agent choose colors),
 // no sideboard, no extra instructions; set context off or on, tier scores off or on. The set context itself is a
 // placeholder: its text is checked by scripts/export-mtgdt-primers.ts, not here. Every knowledge level maps to a
-// tier-scores-off capture: the bench sends no MTG Deck Tools tier scores (owner decision: agents use their own card
+// tier-scores-off capture: the bench sends no MTG Deck Tools tier scores (agents use their own card
 // evaluation, or 17Lands stats at the Human Stats level). The tier-scores-on captures stay so the parity test can check
 // that the rules it leaves out (NOT_PORTED) are still the deck builder's.
 import { createHash } from 'node:crypto';

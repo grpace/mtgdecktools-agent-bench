@@ -2,7 +2,7 @@
  * Licenses and credits of the open dataset (docs/OPEN-DATA.md). One place: the data card, latest.json, the zip's
  * LICENSE.md, the Parquet metadata and the docs all read these constants.
  *
- * Owner decision (2026-10-22): our benchmark data is CC BY 4.0 with the attribution "MTG Deck Tools Agent Bench".
+ * Our benchmark data is CC BY 4.0 with the attribution "MTG Deck Tools Agent Bench".
  */
 
 export interface DataLicense {

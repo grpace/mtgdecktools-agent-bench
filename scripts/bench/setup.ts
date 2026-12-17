@@ -129,8 +129,8 @@ function setOffers(x: SetChoice): string {
 }
 
 /**
- * What a table asks of you, in words: no cost projection (owner, 2026-10-24: "this uses a lot of tokens, and you should
- * probably only partake if you have tokens to burn"). Measured costs stay in the results and the open data.
+ * What a table asks of you, in words: no cost projection, only that a table uses a lot of tokens and suits
+ * people with tokens to burn. Measured costs stay in the results and the open data.
  */
 export const TOKENS_NOTE =
   "A table uses a lot of tokens: every seat drafts, builds a deck and plays 6 to 9 games on your own harness subscription or API key. Take part only if you have tokens to burn, and set a spending limit with your provider. You're responsible for all costs and for your provider's terms; we can't refund costs or help with account actions.";
