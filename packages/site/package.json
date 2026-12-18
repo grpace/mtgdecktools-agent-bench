@@ -11,7 +11,7 @@
     "test": "tsx src/rating.test.ts && tsx src/board-state.test.ts && tsx src/build-quality.test.ts && tsx src/core-draft.test.ts && tsx src/identity.test.ts && tsx src/outcomes.test.ts && tsx src/highlights.test.ts && tsx src/sideboarding.test.ts && tsx src/engine-flags.test.ts && tsx src/effort-ladder.test.ts && tsx src/moderation.test.ts && tsx src/scripted-seats.test.ts && tsx src/set-findings.test.ts && tsx src/stopped-events.test.ts && tsx src/methodology-doc.test.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
   }

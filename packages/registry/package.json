@@ -12,7 +12,7 @@
     "test": "tsx src/check.ts && tsx --test test/*.test.ts"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "ajv": "^8.17.1",
     "tsx": "^4.23.15",
     "typescript": "^5.9.0"
